@@ -1,0 +1,117 @@
+[
+  {
+    "tag": "scnet-xl-ihf-1",
+    "title": "SCNet XL IHF",
+    "license": "MIT",
+    "licenses": [
+      "scnet-xl-ihf-1.txt"
+    ],
+    "source": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/download/v1.0.15/",
+    "files": [
+      {
+        "path": "model_scnet_ep_36_sdr_10.0891.ckpt",
+        "size": 214063778,
+        "sha256": "ac25975f0f5704f3d1a3c3c251505b7a0f417a22eafe82773440ee4f7e14b74f"
+      }
+    ]
+  },
+  {
+    "tag": "voiceprint-1",
+    "title": "WeSpeaker ResNet34 (Core ML)",
+    "license": "CC BY 4.0",
+    "licenses": [
+      "voiceprint-1-NOTICE.md",
+      "voiceprint-1-README.md",
+      "CC-BY-4.0.txt"
+    ],
+    "source": "https://huggingface.co/FluidInference/speaker-diarization-coreml/resolve/7eab74f3463c736418d0eb10296261ae581146c9/",
+    "files": [
+      {
+        "path": "Embedding.mlmodelc/coremldata.bin",
+        "size": 704,
+        "sha256": "4a705bac27d151d9642f37609296042a15602a42253039e0921dc9e75da7e004"
+      },
+      {
+        "path": "Embedding.mlmodelc/model.mil",
+        "size": 78432,
+        "sha256": "22fa958aef72a561c21f874a07cbdcd30fdf40ee961c0bc2fb67c119273b46d3"
+      },
+      {
+        "path": "Embedding.mlmodelc/weights/weight.bin",
+        "size": 13412288,
+        "sha256": "99356b2985b8d43880a657024d941d450b38820451ccff903f76ed4e52d1868b"
+      },
+      {
+        "path": "FBank.mlmodelc/coremldata.bin",
+        "size": 853,
+        "sha256": "57ac436bb0671cbb5527a339134d695f752eb77f7a18966b93c6835335595759"
+      },
+      {
+        "path": "FBank.mlmodelc/model.mil",
+        "size": 15667,
+        "sha256": "27aaeb21569e81bdbe2eef87789f50a37cfea800039bd134448a9417de2f30ed"
+      },
+      {
+        "path": "FBank.mlmodelc/weights/weight.bin",
+        "size": 1776896,
+        "sha256": "9e83fdd3ea78064b078069e4d9141603c61c47a27fd19e7e3142ff7476f8db36"
+      }
+    ]
+  },
+  {
+    "tag": "language-1",
+    "title": "Whisper tiny (Core ML)",
+    "license": "MIT",
+    "licenses": [
+      "language-1.txt"
+    ],
+    "source": "https://huggingface.co/argmaxinc/whisperkit-coreml/resolve/0f63a7800b00dd0226abd051b906c246e1907482/openai_whisper-tiny/",
+    "files": [
+      {
+        "path": "AudioEncoder.mlmodelc/coremldata.bin",
+        "size": 347,
+        "sha256": "142c33ade402fe41952059f175eb855093dfe09b5d2b84624a31e3a9952ed47d"
+      },
+      {
+        "path": "AudioEncoder.mlmodelc/model.mil",
+        "size": 307978,
+        "sha256": "69048dfa0f9e43591d57e2cad7dbc871159fe884b2d17ae8399921540ecb5809"
+      },
+      {
+        "path": "AudioEncoder.mlmodelc/weights/weight.bin",
+        "size": 16422784,
+        "sha256": "bcd0879f6d1c61832765c7ec05d883d0dcbf1504057b13095fd315484196fc5e"
+      },
+      {
+        "path": "MelSpectrogram.mlmodelc/coremldata.bin",
+        "size": 328,
+        "sha256": "dabdc5aa69f6ef4d97dc9499f5c30514e00e96b53b750b33a5a6471363c71662"
+      },
+      {
+        "path": "MelSpectrogram.mlmodelc/model.mil",
+        "size": 10176,
+        "sha256": "b8063d8e57c113472ac7c2d248e44383568a018978a753c1884ac406b997a374"
+      },
+      {
+        "path": "MelSpectrogram.mlmodelc/weights/weight.bin",
+        "size": 354080,
+        "sha256": "5b65b76f4e1dab57239e3946f6ab1314a7d1fdfa114485683dd04476ca62adb6"
+      },
+      {
+        "path": "TextDecoder.mlmodelc/coremldata.bin",
+        "size": 633,
+        "sha256": "292f96416a33f9a80aaa62ead3dd5206aee6c5e6b3ac6cc02c059d38cbf04c6a"
+      },
+      {
+        "path": "TextDecoder.mlmodelc/model.mil",
+        "size": 141140,
+        "sha256": "04224ea00c5d1b3e6a00c33b7b4dafd43434a68ccf3e3fdb42cb221911b945ae"
+      },
+      {
+        "path": "TextDecoder.mlmodelc/weights/weight.bin",
+        "size": 59216434,
+        "sha256": "d0313e1a4ffa88538c141cc3c73e6eb0e3dc54db9d574b21c7c034de688e4951"
+      }
+    ]
+  }
+]

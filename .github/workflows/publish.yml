@@ -1,0 +1,22 @@
+# models.json のモデルを配布元から取り、SHA-256 を確かめて Releases に置く
+name: Publish models
+
+on:
+  push:
+    branches: [main]
+    paths: [models.json, scripts/publish.py, .github/workflows/publish.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/publish.py
+        env:
+          GH_TOKEN: ${{ github.token }}
