@@ -1,6 +1,8 @@
 [
   {
     "tag": "scnet-xl-ihf-1",
+    "kind": "music",
+    "version": "v1.0.15",
     "title": "SCNet XL IHF",
     "license": "MIT",
     "page": "https://github.com/ZFTurbo/Music-Source-Separation-Training",
@@ -18,6 +20,8 @@
   },
   {
     "tag": "voiceprint-1",
+    "kind": "speakers",
+    "version": "7eab74f",
     "title": "WeSpeaker ResNet34 (Core ML)",
     "license": "CC BY 4.0",
     "page": "https://huggingface.co/FluidInference/speaker-diarization-coreml",
@@ -58,10 +62,13 @@
         "size": 1776896,
         "sha256": "9e83fdd3ea78064b078069e4d9141603c61c47a27fd19e7e3142ff7476f8db36"
       }
-    ]
+    ],
+    "name": "Speaker Diarization Community-1 (Embedding)"
   },
   {
     "tag": "language-1",
+    "kind": "language",
+    "version": "0f63a78",
     "title": "Whisper tiny (Core ML)",
     "license": "MIT",
     "page": "https://huggingface.co/argmaxinc/whisperkit-coreml",
@@ -115,10 +122,13 @@
         "size": 59216434,
         "sha256": "d0313e1a4ffa88538c141cc3c73e6eb0e3dc54db9d574b21c7c034de688e4951"
       }
-    ]
+    ],
+    "name": "Whisper tiny"
   },
   {
     "tag": "alice-1-b3bfff0",
+    "kind": "alice",
+    "version": "b3bfff0",
     "title": "Alice-1",
     "license": "MIT",
     "page": "https://huggingface.co/jakubkrapiec/alice-1",
