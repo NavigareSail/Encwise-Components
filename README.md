@@ -15,35 +15,35 @@ These are unmodified copies of third-party models, and ffmpeg builds, kept for t
 
 - Copyright (c) 2024 Roman Solovyev (ZFTurbo)
 - ライセンス：MIT（[ライセンス文](licenses/scnet-xl-ihf-1.txt)）
-- 配布元：https://github.com/ZFTurbo/Music-Source-Separation-Training
+- 配布元：<https://github.com/ZFTurbo/Music-Source-Separation-Training>
 
 ### Speaker Diarization Community-1 (Embedding)（話し手の区別）— `voiceprint-1`
 
 - 作者：pyannote、WeSpeaker、BUT Speech@FIT、Fluid Inference
 - ライセンス：[Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)（[ライセンス文](licenses/CC-BY-4.0.txt)、[作者の表示と範囲](licenses/voiceprint-1-NOTICE.md)、[配布元の説明と引用](licenses/voiceprint-1-README.md)）
-- 元のモデル：https://huggingface.co/pyannote/speaker-diarization-community-1
-- 配布元：https://huggingface.co/FluidInference/speaker-diarization-coreml
+- 元のモデル：<https://huggingface.co/pyannote/speaker-diarization-community-1>
+- 配布元：<https://huggingface.co/FluidInference/speaker-diarization-coreml>
 - Fluid Inference が、元のモデルを Core ML の形式に変えたもののうち、FBank と Embedding です。ここでは変更していません。
 
 ### Whisper tiny（言語の自動判定）— `language-1`
 
 - Copyright (c) 2022 OpenAI、Core ML への変換は Copyright (c) 2024 argmax, inc.（WhisperKit）
 - ライセンス：MIT（[ライセンス文](licenses/language-1.txt)）
-- 配布元：https://huggingface.co/argmaxinc/whisperkit-coreml
+- 配布元：<https://huggingface.co/argmaxinc/whisperkit-coreml>
 
 ### Alice-1（画質の予測）— `alice-1-b3bfff0`
 
 - Copyright (c) 2026 Jakub Krąpiec
 - ライセンス：MIT（[ライセンス文](licenses/alice-1.txt)）
-- 配布元：https://huggingface.co/jakubkrapiec/alice-1
+- 配布元：<https://huggingface.co/jakubkrapiec/alice-1>
 - Encwise には、同じ数値を小さい形式に変えたものが入っています。環境設定の「ファイルから…」で、この model.txt も選べます。
 
 ## ffmpeg
 
 ### FFmpeg 9.1（Mac、Apple シリコン）— `ffmpeg-9.1-macos-arm64`
 
-- 開発者：FFmpeg developers（https://ffmpeg.org/）
-- ビルド：Martin Riedl（https://ffmpeg.martin-riedl.de/）。配布されているものと同じ内容で、変更していません。
+- 開発者：FFmpeg developers（<https://ffmpeg.org/>）
+- ビルド：Martin Riedl（<https://ffmpeg.martin-riedl.de/>）。配布されているものと同じ内容で、変更していません。
 - ライセンス：GNU General Public License v3（[ライセンス文](licenses/GPL-3.0.txt)）
 - 対応するソース：同じリリースの `ffmpeg-9.1-macos-arm64-sources.tar` に、FFmpeg、組み込まれているライブラリ、ビルド手順をまとめてあります。
 
