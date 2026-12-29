@@ -17,7 +17,7 @@ These are unmodified copies of third-party models, kept as a fallback for Encwis
 - ライセンス：MIT（[ライセンス文](licenses/scnet-xl-ihf-1.txt)）
 - 配布元：https://github.com/ZFTurbo/Music-Source-Separation-Training
 
-### WeSpeaker ResNet34（話し手の区別）— `voiceprint-1`
+### Speaker Diarization Community-1 (Embedding)（話し手の区別）— `voiceprint-1`
 
 - 作者：pyannote、WeSpeaker、BUT Speech@FIT、Fluid Inference
 - ライセンス：[Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)（[ライセンス文](licenses/CC-BY-4.0.txt)、[作者の表示と範囲](licenses/voiceprint-1-NOTICE.md)、[配布元の説明と引用](licenses/voiceprint-1-README.md)）
