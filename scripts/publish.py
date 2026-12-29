@@ -27,9 +27,16 @@ def published(tag):
     return r.returncode == 0 and r.stdout.strip() == "false"
 
 
+def notes(m):
+    return (f"{m['title']}\n\n- ライセンス: {m['license']}\n- 配布元: <{m['page']}>\n- 内容は配布元と同じです。変更していません。\n"
+            "- ファイル名の `__` は、もとの場所の `/` です。\n- 作者とくわしい条件は、README と、添付のライセンス文にあります。")
+
+
 for m in json.loads((ROOT / "models.json").read_text(encoding="utf-8")):
     tag = m["tag"]
     if not CHECK and published(tag):
+        # ファイルはそのままで、説明だけを今の書き方にそろえる
+        subprocess.run(["gh", "release", "edit", tag, "--notes", notes(m)], check=True)
         print("already published:", tag)
         continue
     with tempfile.TemporaryDirectory() as d:
@@ -41,10 +48,8 @@ for m in json.loads((ROOT / "models.json").read_text(encoding="utf-8")):
         print("verified:", tag, len(assets), "files")
         if CHECK:
             continue
-        notes = (f"{m['title']}\n\n- ライセンス: {m['license']}\n- 配布元: {m['source']}\n- 内容は配布元と同じです。変更していません。\n"
-                 "- ファイル名の `__` は、もとの場所の `/` です。\n- 作者とくわしい条件は、README と、添付のライセンス文にあります。")
         # 途中で失敗した下書きが残っていたら、作り直す
         subprocess.run(["gh", "release", "delete", tag, "--yes"], capture_output=True)
         texts = [str(ROOT / "licenses" / t) for t in m["licenses"]]
-        subprocess.run(["gh", "release", "create", tag, "--title", f"{m['title']} ({tag})", "--notes", notes, *assets, *texts], check=True)
+        subprocess.run(["gh", "release", "create", tag, "--title", f"{m['title']} ({tag})", "--notes", notes(m), *assets, *texts], check=True)
         print("published:", tag)

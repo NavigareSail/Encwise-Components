@@ -4,6 +4,7 @@
     "title": "FFmpeg 9.1 (macOS, Apple silicon)",
     "version": "9.1",
     "build": "1795207104_9.1",
+    "page": "https://ffmpeg.martin-riedl.de/",
     "source": "https://ffmpeg.martin-riedl.de/download/macos/arm64/1795207104_9.1/",
     "files": [
       {

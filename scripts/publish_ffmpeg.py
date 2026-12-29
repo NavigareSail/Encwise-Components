@@ -30,10 +30,17 @@ def fetch(urls, to):
     sys.exit(f"Could not download: {to.name}")
 
 
+def notes(m):
+    return (f"{m['title']}\n\n- ライセンス: GPL v3\n- 開発者: FFmpeg developers\n- ビルド: Martin Riedl (<{m['page']}>)\n"
+            "- ffmpeg.zip と ffprobe.zip は、配布されているものと同じ内容です。変更していません。\n"
+            f"- 対応するソース: {m['tag']}-sources.tar (FFmpeg、組み込まれているライブラリ、ビルド手順)")
+
+
 for m in json.loads((ROOT / "ffmpeg.json").read_text(encoding="utf-8")):
     tag = m["tag"]
     r = subprocess.run(["gh", "release", "view", tag, "--json", "isDraft", "--jq", ".isDraft"], capture_output=True, text=True)
     if r.returncode == 0 and r.stdout.strip() == "false":
+        subprocess.run(["gh", "release", "edit", tag, "--notes", notes(m)], check=True)
         print("already published:", tag)
         continue
     with tempfile.TemporaryDirectory() as d:
@@ -64,9 +71,6 @@ for m in json.loads((ROOT / "ffmpeg.json").read_text(encoding="utf-8")):
             t.add(src, src.name)
         shutil.copy(ROOT / "licenses" / "GPL-3.0.txt", out)
         (out / "SHA256SUMS").write_text("".join(f"{sha256(p)}  {p.name}\n" for p in sorted(out.iterdir())))
-        notes = (f"{m['title']}\n\n- ライセンス: GPL v3\n- 開発者: FFmpeg developers\n- ビルド: Martin Riedl ({m['source']})\n"
-                 "- ffmpeg.zip と ffprobe.zip は、配布されているものと同じ内容です。変更していません。\n"
-                 f"- 対応するソース: {pack.name} (FFmpeg、組み込まれているライブラリ、ビルド手順)")
         subprocess.run(["gh", "release", "delete", tag, "--yes"], capture_output=True)
-        subprocess.run(["gh", "release", "create", tag, "--title", m["title"], "--notes", notes, *map(str, sorted(out.iterdir()))], check=True)
+        subprocess.run(["gh", "release", "create", tag, "--title", m["title"], "--notes", notes(m), *map(str, sorted(out.iterdir()))], check=True)
         print("published:", tag)

@@ -3,6 +3,7 @@
     "tag": "scnet-xl-ihf-1",
     "title": "SCNet XL IHF",
     "license": "MIT",
+    "page": "https://github.com/ZFTurbo/Music-Source-Separation-Training",
     "licenses": [
       "scnet-xl-ihf-1.txt"
     ],
@@ -19,6 +20,7 @@
     "tag": "voiceprint-1",
     "title": "WeSpeaker ResNet34 (Core ML)",
     "license": "CC BY 4.0",
+    "page": "https://huggingface.co/FluidInference/speaker-diarization-coreml",
     "licenses": [
       "voiceprint-1-NOTICE.md",
       "voiceprint-1-README.md",
@@ -62,6 +64,7 @@
     "tag": "language-1",
     "title": "Whisper tiny (Core ML)",
     "license": "MIT",
+    "page": "https://huggingface.co/argmaxinc/whisperkit-coreml",
     "licenses": [
       "language-1.txt"
     ],
@@ -118,6 +121,7 @@
     "tag": "alice-1-b3bfff0",
     "title": "Alice-1",
     "license": "MIT",
+    "page": "https://huggingface.co/jakubkrapiec/alice-1",
     "licenses": [
       "alice-1.txt"
     ],
