@@ -1,10 +1,10 @@
-# models.json のモデルを配布元から取り、SHA-256 を確かめて Releases に置く
-name: Publish models
+# models.json のモデルと ffmpeg.json の ffmpeg を配布元から取り、SHA-256 を確かめて Releases に置く
+name: Publish
 
 on:
   push:
     branches: [main]
-    paths: [models.json, scripts/publish.py, .github/workflows/publish.yml]
+    paths: [models.json, ffmpeg.json, "scripts/**", .github/workflows/publish.yml]
   workflow_dispatch:
 
 permissions:
@@ -18,5 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/publish.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: python3 scripts/publish_ffmpeg.py
         env:
           GH_TOKEN: ${{ github.token }}
