@@ -31,6 +31,13 @@ These are unmodified copies of third-party models, kept as a fallback for Encwis
 - ライセンス：MIT（[ライセンス文](licenses/language-1.txt)）
 - 配布元：https://huggingface.co/argmaxinc/whisperkit-coreml
 
+### Alice-1（画質の予測）— `alice-1-b3bfff0`
+
+- Copyright (c) 2026 Jakub Krąpiec
+- ライセンス：MIT（[ライセンス文](licenses/alice-1.txt)）
+- 配布元：https://huggingface.co/jakubkrapiec/alice-1
+- Encwise には、同じ数値を小さい形式に変えたものが入っています。環境設定の「ファイルから…」で、この model.txt も選べます。
+
 ## 権利をお持ちの方へ
 
 掲載に問題があれば、Issues でお知らせください。

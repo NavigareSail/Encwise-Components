@@ -113,5 +113,21 @@
         "sha256": "d0313e1a4ffa88538c141cc3c73e6eb0e3dc54db9d574b21c7c034de688e4951"
       }
     ]
+  },
+  {
+    "tag": "alice-1-b3bfff0",
+    "title": "Alice-1",
+    "license": "MIT",
+    "licenses": [
+      "alice-1.txt"
+    ],
+    "source": "https://huggingface.co/jakubkrapiec/alice-1/resolve/b3bfff02bc3ced232f30b65809741a32172a65b6/",
+    "files": [
+      {
+        "path": "model.txt",
+        "size": 61790541,
+        "sha256": "c42809233f4d7209fe49bb4ca71921e7ad5a7abbfdd01edc083de544aba9f998"
+      }
+    ]
   }
 ]
