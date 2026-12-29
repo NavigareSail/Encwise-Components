@@ -126,6 +126,66 @@
     "name": "Whisper tiny"
   },
   {
+    "tag": "speech-1",
+    "kind": "speech",
+    "version": "0f63a78",
+    "title": "Whisper large-v3-turbo (Core ML)",
+    "license": "MIT",
+    "page": "https://huggingface.co/argmaxinc/whisperkit-coreml",
+    "licenses": [
+      "speech-1.txt"
+    ],
+    "source": "https://huggingface.co/argmaxinc/whisperkit-coreml/resolve/0f63a7800b00dd0226abd051b906c246e1907482/openai_whisper-large-v3-v20240930_547MB/",
+    "files": [
+      {
+        "path": "AudioEncoder.mlmodelc/coremldata.bin",
+        "size": 348,
+        "sha256": "ffa9eb76e8e9d9be75a4d527e5249e61d67fd43081c5aa110fd24efa6c8c5ea3"
+      },
+      {
+        "path": "AudioEncoder.mlmodelc/model.mil",
+        "size": 1192538,
+        "sha256": "044ecfe61d21d7c54f44ee55d76bf0f9fbb7161e688157bf02861201958122be"
+      },
+      {
+        "path": "AudioEncoder.mlmodelc/weights/weight.bin",
+        "size": 353898112,
+        "sha256": "782c11bd02aaba6e23cc90f8e78d478dc37ddc6a1f7c615d8f002184a91a0026"
+      },
+      {
+        "path": "MelSpectrogram.mlmodelc/coremldata.bin",
+        "size": 329,
+        "sha256": "2bfc12cffc2e45e039c7a18f384f09adffb72c182fcd93f9413d405d1a6c1130"
+      },
+      {
+        "path": "MelSpectrogram.mlmodelc/model.mil",
+        "size": 10143,
+        "sha256": "c270b95b5f81d7f7d0b8a3e8f991d4e5812a37cad29349868a35b91f3a6a4463"
+      },
+      {
+        "path": "MelSpectrogram.mlmodelc/weights/weight.bin",
+        "size": 373376,
+        "sha256": "009d9fb8f6b589accfa08cebf1c712ef07c3405229ce3cfb3a57ee033c9d8a49"
+      },
+      {
+        "path": "TextDecoder.mlmodelc/coremldata.bin",
+        "size": 633,
+        "sha256": "3faabaf66930e66956d8291d0ff485fb382496e30a91a7185548b9b898ce90a9"
+      },
+      {
+        "path": "TextDecoder.mlmodelc/model.mil",
+        "size": 269608,
+        "sha256": "3b81afbb4dc97b30a20b0ad946bcf61bf518fa034d54fb7c093ff73eb0dea994"
+      },
+      {
+        "path": "TextDecoder.mlmodelc/weights/weight.bin",
+        "size": 192555892,
+        "sha256": "fba44761645ba553587851b62ee2b982f4ed79bbf2a7fc8b82291a354c72e1d9"
+      }
+    ],
+    "name": "Whisper large-v3-turbo"
+  },
+  {
     "tag": "alice-1-b3bfff0",
     "kind": "alice",
     "version": "b3bfff0",
