@@ -1,8 +1,8 @@
-# Encwise-Models
+# Encwise-Components
 
 動画エンコーダー「Encwise」が使う AI モデルと ffmpeg の置き場所です。Encwise で動作を確認したものだけを置いています。
 
-Encwise はモデルを配布元からダウンロードします。配布元から取れないときだけ、ここの [Releases](https://github.com/NavigareSail/Encwise-Models/releases) から取ります。
+Encwise はモデルを配布元からダウンロードします。配布元から取れないときだけ、ここの [Releases](https://github.com/NavigareSail/Encwise-Components/releases) から取ります。
 ファイルの内容は配布元と同じで、変更していません。大きさと SHA-256 は [models.json](models.json) にあり、置くときと、Encwise がダウンロードしたときに確かめます。
 
 Releases のファイル名の `__` は、もとの場所の `/` です。
