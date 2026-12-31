@@ -33,6 +33,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          exec > >(tee "$RUNNER_TEMP/publish.log") 2>&1
+          set -x
           if [[ "$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null || true)" == false ]]; then echo "already published"; exit 0; fi
           W="$RUNNER_TEMP/in"; O="$RUNNER_TEMP/out"; mkdir -p "$W" "$O"
           gh run download "$RUN" -n ffmpeg-windows -D "$W"
@@ -64,3 +66,8 @@ jobs:
           gh release delete "$TAG" --yes 2>/dev/null || true
           gh release create "$TAG" --target "$GITHUB_SHA" --latest=false --title "$TITLE" --notes-file "$RUNNER_TEMP/notes.md" *
           echo "::notice title=Result::$(sed ':a;N;$!ba;s/\n/%0A/g' SHA256SUMS)"
+      - name: Show the end of the log
+        if: failure()
+        run: |
+          df -h /
+          echo "::error title=End of the log::$(tail -n 25 "$RUNNER_TEMP/publish.log" | cut -c1-300 | sed 's/%/%25/g; s/\r//g; s/::/: :/g' | sed ':a;N;$!ba;s/\n/%0A/g')"
