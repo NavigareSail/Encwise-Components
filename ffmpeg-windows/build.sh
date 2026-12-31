@@ -8,7 +8,8 @@ WORK="$1"; OUT="$2"
 RECIPE=572b5a81cf03f3b5cee8763e21d8bac1201edf0b
 FFMPEG=0cad0744d7b8346c4100412f72cf338f814862d9
 BRANCH=release/9.1
-NAME=encwise1
+# 作った日付。ビルドし直すときに直す
+NAME=encwise-20261231
 
 mkdir -p "$WORK" "$OUT"
 WORK="$(cd "$WORK" && pwd)"; OUT="$(cd "$OUT" && pwd)"
