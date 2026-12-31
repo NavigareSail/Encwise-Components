@@ -3,11 +3,11 @@
 動画エンコーダー「Encwise」が使う AI モデルと ffmpeg の置き場所です。Encwise で動作を確認したものだけを置いています。
 
 Encwise は、ここの [Releases](https://github.com/NavigareSail/Encwise-Components/releases) からダウンロードします。取れないときは、配布元から取ります。
-ファイルの内容は配布元と同じで、変更していません。大きさと SHA-256 は [models.json](models.json) にあり、置くときと、Encwise がダウンロードしたときに確かめます。
+ファイルの内容は配布元と同じで、変更していません（Windows 用の ffmpeg だけは、ここで作ったものです）。モデルの大きさと SHA-256 は [models.json](models.json) にあり、置くときと、Encwise がダウンロードしたときに確かめます。
 
 Releases のファイル名の `__` は、もとの場所の `/` です。
 
-These are unmodified copies of third-party models, and ffmpeg builds, kept for the video encoder Encwise. Each model remains under the license of its authors.
+These are unmodified copies of third-party models, and ffmpeg builds, kept for the video encoder Encwise. The Windows build of ffmpeg is built here, without libdvdcss. Each model remains under the license of its authors.
 
 ## モデル
 
@@ -52,6 +52,13 @@ These are unmodified copies of third-party models, and ffmpeg builds, kept for t
 - ビルド：Martin Riedl（<https://ffmpeg.martin-riedl.de/>）。配布されているものと同じ内容で、変更していません。
 - ライセンス：GNU General Public License v3（[ライセンス文](licenses/GPL-3.0.txt)）
 - 対応するソース：同じリリースの `ffmpeg-9.1-macos-arm64-sources.tar` に、FFmpeg、組み込まれているライブラリ、ビルド手順をまとめてあります。
+
+### FFmpeg 9.1（Windows x64）— `ffmpeg-9.1-windows-x64-20261231`
+
+- 開発者：FFmpeg developers（<https://ffmpeg.org/>）
+- ビルド：Encwise。BtbN さんの手順（<https://github.com/BtbN/FFmpeg-Builds>、MIT）を使い、[ここの手順](ffmpeg-windows/build.sh)で作りました。libdvdcss を外してあるので、コピーガードのある DVD は読めません。
+- ライセンス：GNU General Public License v3（[ライセンス文](licenses/GPL-3.0.txt)）
+- 対応するソース：同じリリースの `…-sources.tar.001` と `.002` に、FFmpeg、組み込まれているライブラリ、ビルド手順をまとめてあります。1つにつなげてから展開します。
 
 ## 権利をお持ちの方へ
 
