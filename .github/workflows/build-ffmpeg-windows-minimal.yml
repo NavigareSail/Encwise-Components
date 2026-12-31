@@ -1,0 +1,55 @@
+# 機能を絞った Windows 用の ffmpeg を作る。Releases には置かず、結果は Actions の画面から受け取る
+name: Build ffmpeg (Windows, minimal)
+
+on:
+  push:
+    branches: [main]
+    paths: ["ffmpeg-windows-minimal/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: build-ffmpeg-windows-minimal
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache /usr/local/share/powershell /opt/az &
+          docker system prune -a -f > /dev/null
+          wait
+          df -h /
+      - name: Build
+        run: |
+          set -o pipefail
+          bash ffmpeg-windows-minimal/build.sh "$RUNNER_TEMP/work" "$RUNNER_TEMP/out" 2>&1 | tee "$RUNNER_TEMP/build.log"
+      - name: Show the end of the log
+        if: failure()
+        run: |
+          df -h /
+          report() { echo "::error title=$1::$(cut -c1-300 | sed 's/%/%25/g; s/\r//g' | head -c 12000 | sed ':a;N;$!ba;s/\n/%0A/g')"; }
+          grep -n -i -E 'error|not found|no space' "$RUNNER_TEMP/build.log" | tail -n 40 | report "Errors"
+          tail -n 40 "$RUNNER_TEMP/build.log" | report "End of the log"
+      - name: Show the result
+        run: |
+          echo "::notice title=Result::$(sed 's/%/%25/g' "$RUNNER_TEMP/out/SHA256SUMS" | sed ':a;N;$!ba;s/\n/%0A/g')"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ffmpeg-windows-minimal
+          path: ${{ runner.temp }}/out/*.zip
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ffmpeg-windows-minimal-sources
+          path: |
+            ${{ runner.temp }}/out/*.tar
+            ${{ runner.temp }}/out/changes.patch
+            ${{ runner.temp }}/out/SHA256SUMS
+          compression-level: 0
+          retention-days: 30
