@@ -60,6 +60,13 @@ These are unmodified copies of third-party models, and ffmpeg builds, kept for t
 - ライセンス：GNU General Public License v3（[ライセンス文](licenses/GPL-3.0.txt)）
 - 対応するソース：同じリリースの `…-sources.tar.001` と `.002` に、FFmpeg、組み込まれているライブラリ、ビルド手順をまとめてあります。1つにつなげてから展開します。
 
+### FFmpeg 9.1（Windows x64、機能を絞ったもの）— `ffmpeg-9.1-windows-x64-minimal-20261231`
+
+- 開発者：FFmpeg developers（<https://ffmpeg.org/>）
+- ビルド：Encwise。BtbN さんの手順（<https://github.com/BtbN/FFmpeg-Builds>、MIT）を使い、[ここの手順](ffmpeg-windows-minimal/build.sh)で作りました。H.264、HEVC、AAC のエンコーダーとデコーダー、libdvdcss は入っていません。
+- ライセンス：GNU General Public License v3（[ライセンス文](licenses/GPL-3.0.txt)）
+- 対応するソース：同じリリースの `…-sources.tar` に、FFmpeg、組み込まれているライブラリ、ビルド手順をまとめてあります。
+
 ## 権利をお持ちの方へ
 
 掲載に問題があれば、Issues でお知らせください。
