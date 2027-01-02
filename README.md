@@ -3,11 +3,11 @@
 動画エンコーダー「Encwise」が使う AI モデルと ffmpeg の置き場所です。Encwise で動作を確認したものだけを置いています。
 
 Encwise は、ここの [Releases](https://github.com/NavigareSail/Encwise-Components/releases) からダウンロードします。取れないときは、配布元から取ります。
-ファイルの内容は配布元と同じで、変更していません（Windows 用の ffmpeg だけは、ここで作ったものです）。モデルの大きさと SHA-256 は [models.json](models.json) にあり、置くときと、Encwise がダウンロードしたときに確かめます。
+ファイルの内容は配布元と同じで、変更していません（Windows 用の ffmpeg と、機能を絞った Mac 用の ffmpeg は、Encwise で作ったものです）。モデルの大きさと SHA-256 は [models.json](models.json) にあり、置くときと、Encwise がダウンロードしたときに確かめます。
 
 Releases のファイル名の `__` は、もとの場所の `/` です。
 
-These are unmodified copies of third-party models, and ffmpeg builds, kept for the video encoder Encwise. The Windows build of ffmpeg is built here, without libdvdcss. Each model remains under the license of its authors.
+These are unmodified copies of third-party models, and ffmpeg builds, kept for the video encoder Encwise. The Windows builds and the minimal macOS build of ffmpeg are made for Encwise, without libdvdcss. Each model remains under the license of its authors.
 
 ## モデル
 
@@ -52,6 +52,13 @@ These are unmodified copies of third-party models, and ffmpeg builds, kept for t
 - ビルド：Martin Riedl（<https://ffmpeg.martin-riedl.de/>）。配布されているものと同じ内容で、変更していません。
 - ライセンス：GNU General Public License v3（[ライセンス文](licenses/GPL-3.0.txt)）
 - 対応するソース：同じリリースの `ffmpeg-9.1-macos-arm64-sources.tar` に、FFmpeg、組み込まれているライブラリ、ビルド手順をまとめてあります。
+
+### FFmpeg 9.1（Mac、Apple シリコン、機能を絞ったもの）— `ffmpeg-9.1-macos-arm64-minimal-20270102`
+
+- 開発者：FFmpeg developers（<https://ffmpeg.org/>）
+- ビルド：Encwise。[ここの手順](ffmpeg-macos-minimal/build.sh)で作りました。H.264、HEVC、AAC のエンコーダーとデコーダー、libdvdcss は入っていません。AAC と、ハードウェアでの H.264・HEVC の書き出しには、macOS の機能を使います。
+- ライセンス：GNU General Public License v3（[ライセンス文](licenses/GPL-3.0.txt)）
+- 対応するソース：同じリリースの `ffmpeg-9.1-macos-arm64-minimal-source-20270102.tar.gz` に、FFmpeg、組み込まれているライブラリ、ビルド手順をまとめてあります。
 
 ### FFmpeg 9.1（Windows x64）— `ffmpeg-9.1-windows-x64-20261231`
 

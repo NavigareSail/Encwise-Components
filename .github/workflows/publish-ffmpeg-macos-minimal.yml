@@ -1,0 +1,66 @@
+# 手元の Mac で作った、機能を絞った Mac 用の ffmpeg を、対応するソース一式と一緒に Releases に置く（GPL v3）
+# ファイルは、先に一時的な置き場所 (SOURCE_REF) に push しておく。置き終わったら、その置き場所は消す。もう置いてあるリリースは作り直さない
+name: Publish ffmpeg (macOS, minimal)
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-ffmpeg-macos-minimal.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: publish-ffmpeg-macos-minimal
+
+env:
+  SOURCE_REF: refs/upload/ffmpeg-macos-minimal-20270102
+  TAG: ffmpeg-9.1-macos-arm64-minimal-20270102
+  TITLE: FFmpeg 9.1 (macOS arm64, minimal, 2027-01-02)
+  ZIP: ffmpeg-9.1-encwise-minimal-20270102-macos-arm64.zip
+  ZIP_SHA256: e6fa19ab5d665c10bbc15c9fd11aa9a5324b0625fd7a6cefda259ac6dfcd0587
+  TAR: ffmpeg-9.1-macos-arm64-minimal-source-20270102.tar.gz
+  TAR_SHA256: 785c06bf4847fb2766f455284edad2e154da34bd464aa23bc44fe58709560c7e
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          exec > >(tee "$RUNNER_TEMP/publish.log") 2>&1
+          set -x
+          if [[ "$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null || true)" == false ]]; then echo "already published"; exit 0; fi
+          O="$RUNNER_TEMP/out"; mkdir -p "$O"
+          git fetch --depth 1 origin "$SOURCE_REF"
+          git show "FETCH_HEAD:$ZIP" > "$O/$ZIP"
+          git show "FETCH_HEAD:$TAR" > "$O/$TAR"
+          cp licenses/GPL-3.0.txt "$O/"
+          cd "$O"
+          echo "$ZIP_SHA256  $ZIP" | sha256sum -c -
+          echo "$TAR_SHA256  $TAR" | sha256sum -c -
+          sha256sum * > "$RUNNER_TEMP/SHA256SUMS"
+          mv "$RUNNER_TEMP/SHA256SUMS" .
+          cat > "$RUNNER_TEMP/notes.md" <<EOF
+          $TITLE
+
+          - ライセンス: GPL v3
+          - 開発者: FFmpeg developers
+          - ビルド: Encwise
+          - 機能を絞ったビルドです。H.264、HEVC、AAC のエンコーダーとデコーダーは入っていません。AAC と、ハードウェアでの H.264・HEVC の書き出しには、macOS の機能を使います。
+          - 対応するソース: $TAR (FFmpeg、組み込まれているライブラリ、ビルド手順)
+          EOF
+          ls -l
+          gh release delete "$TAG" --yes 2>/dev/null || true
+          gh release create "$TAG" --target "$GITHUB_SHA" --latest=false --title "$TITLE" --notes-file "$RUNNER_TEMP/notes.md" *
+          echo "::notice title=Result::$(sed ':a;N;$!ba;s/\n/%0A/g' SHA256SUMS)"
+      - name: Show the end of the log
+        if: failure()
+        run: |
+          echo "::error title=End of the log::$(tail -n 25 "$RUNNER_TEMP/publish.log" | cut -c1-300 | sed 's/%/%25/g; s/\r//g; s/::/: :/g' | sed ':a;N;$!ba;s/\n/%0A/g')"
