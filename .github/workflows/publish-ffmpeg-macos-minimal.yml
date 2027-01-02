@@ -38,7 +38,7 @@ jobs:
           set -x
           if [[ "$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null || true)" == false ]]; then echo "already published"; exit 0; fi
           O="$RUNNER_TEMP/out"; mkdir -p "$O"
-          git fetch --depth 1 origin "$SOURCE_REF"
+          git fetch --depth 1 origin "$SOURCE_REF" || { echo "$SOURCE_REF がありません。先にファイルを push してください"; exit 1; }
           git show "FETCH_HEAD:$ZIP" > "$O/$ZIP"
           git show "FETCH_HEAD:$TAR" > "$O/$TAR"
           cp licenses/GPL-3.0.txt "$O/"
